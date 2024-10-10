@@ -48,3 +48,14 @@ If we could instead assume that Appendix B of RFC9277 is just illustrative rathe
 | -- | -- | -- |
 | TN | val | bstr(val) |
 | usual | val | bstr(val) |
+
+### Laurence's take
+
+In (the second part of) another [email](https://mailarchive.ietf.org/arch/msg/rats/6aGBFufYWl-a_8NoSty4q7UqpxI/) to the RATS mailing list, Laurence argues that everything in the tag should be `bstr`-wrapped, in all cases:
+
+| Tag type | CBOR value encoding | !CBOR value encoding |
+| -- | -- | -- |
+| TN | bstr(val) | bstr(val) |
+| usual | bstr(val) | bstr(val) |
+
+This has the advantage of being regular, but how would that work with "usual" tags associated with CBOR content (e.g., UCCS)?
