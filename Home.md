@@ -9,7 +9,7 @@ The rationale is:
 
 It is unclear whether that is a requirement: the appendix contains no RFC2119 language, but all the clues (existing prose and examples) point in that direction.
 
-Therefore, the encoding current draft version (-08) has defined the encoding of TN-derived CBOR tag content under such an assumption.
+Therefore, the current draft version (-08) has defined the encoding of TN-derived CBOR tag content under such an assumption.
 
 Instead, _usual_ tags (i.e., those registered using the [normal procedure](https://www.rfc-editor.org/rfc/rfc8949.html#section-9.2)) behave as defined by their spec.  In most (all?) the cases it seems reasonable to assume that CBOR content will be as-is, whilst non-CBOR content will be `bstr`-wrapped.
 
