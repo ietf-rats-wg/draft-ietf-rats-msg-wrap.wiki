@@ -58,4 +58,4 @@ In (the second part of) another [email](https://mailarchive.ietf.org/arch/msg/ra
 | TN | bstr(val) | bstr(val) |
 | usual | bstr(val) | bstr(val) |
 
-This has the advantage of being regular, and equivalent to the array form of CMW, but how would that work with "usual" tags associated with CBOR content (e.g., UCCS)?  Should we disallow "usual" tags?
+This has the advantage of being regular, and equivalent to the array form of CMW, but how would that work with "usual" tags associated with CBOR content (e.g., UCCS)?  Should we disallow "usual" tags that are not `bstr`-wrapped?
