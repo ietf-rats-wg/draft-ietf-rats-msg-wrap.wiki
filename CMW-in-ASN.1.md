@@ -1,0 +1,33 @@
+## Proposal (with ASN.1 fixes from Carl)
+
+1. Reserve an arc somewhere under SMI;
+2. Define an ON() that automatically generates OIDs given a CoAP
+Content-Format under the aforementioned arc, e.g., `ON(cf) = arc . cf`;
+3. Define CMW serialisations in ASN.1:
+
+```asn.1
+CMWRecord := SEQUENCE {
+  type OBJECT IDENTIFIER, -- derived from C-F using ON()
+  value OCTET STRING,
+  ind OPTIONAL CMType
+}
+
+CMType = BIT STRING {
+  referenceValues(0),
+  endorsements(1),
+  evidence(2),
+  attestationResults(3)
+}
+
+CMWCollection := SEQUENCE OF CWMCollectionNode
+
+CWMCollectionNode := SEQUENCE {
+  label UTF8String,
+  item CMWLeafOrRoot
+}
+
+CMWLeafOrRoot ::= CHOICE {
+  leaf CMWRecord,
+  root [0] CMWCollectionNode
+}
+```
