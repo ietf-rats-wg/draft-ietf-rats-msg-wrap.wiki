@@ -42,7 +42,9 @@ The encoding for TN tags is slightly less wasteful, but the overall encoding bec
 
 ### Ideal
 
-If we could instead assume that Appendix B of RFC9277 is just illustrative rather than normative and that TN tags, when used in the CMW context, behave as the CMW spec says they do, we could get the best along both dimensions (efficiency and regularity):
+**Dropped due to this [email from Carsten](https://mailarchive.ietf.org/arch/msg/rats/LLS94MOKTPxJRFoxdzMEb9lz3Pk/)**
+
+~~If we could instead assume that Appendix B of RFC9277 is just illustrative rather than normative and that TN tags, when used in the CMW context, behave as the CMW spec says they do, we could get the best along both dimensions (efficiency and regularity):~~
 
 | Tag type | CBOR value encoding | !CBOR value encoding |
 | -- | -- | -- |
