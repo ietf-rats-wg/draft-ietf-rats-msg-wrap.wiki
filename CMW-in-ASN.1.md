@@ -1,8 +1,8 @@
 ## Proposal (with ASN.1 fixes from Carl)
 
-1. Reserve an arc somewhere under SMI (`1.3.6.1.5.5.19` RATS, `1.3.6.1.5.5.19.1` CMW ON OIDs);
-2. Define an ON() that automatically generates OIDs given a CoAP
-Content-Format under the aforementioned arc, e.g., `ON(cf) = arc . cf`;
+1. Reserve an arc somewhere under SMI (for example, `1.3.6.1.5.5.19` to mean "RATS", and under that a `1.3.6.1.5.5.19.1` to mean CMW auto-generated OIDs);
+2. Define an `ON()` that automatically generates OIDs given a CoAP
+Content-Format under the aforementioned arc, e.g., `ON(cf) = 1.3.6.1.5.5.19.1.${cf}`;
 3. Define CMW serialisations in ASN.1:
 
 ```asn.1
