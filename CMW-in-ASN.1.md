@@ -1,8 +1,7 @@
 ## Proposal (with ASN.1 fixes from Carl)
 
 1. Reserve an arc somewhere under SMI (for example, `1.3.6.1.5.5.19` to mean "RATS", and under that a `1.3.6.1.5.5.19.1` to mean CMW auto-generated OIDs);
-2. Define an `ON()` that automatically generates OIDs given a CoAP
-Content-Format under the aforementioned arc, e.g., `ON(cf) = 1.3.6.1.5.5.19.1.${cf}`;
+2. Define an `ON()` function that automatically generates OIDs given a CoAP Content-Format under the aforementioned arc, e.g., `ON(cf) = 1.3.6.1.5.5.19.1.${cf}`;
 3. Define CMW serialisations in ASN.1:
 
 ```asn.1
@@ -12,7 +11,7 @@ CMWRecord := SEQUENCE {
   ind OPTIONAL CMType
 }
 
-CMType = BIT STRING {
+CMType := BIT STRING {
   referenceValues(0),
   endorsements(1),
   evidence(2),
@@ -26,7 +25,7 @@ CWMCollectionNode := SEQUENCE {
   item CMWLeafOrRoot
 }
 
-CMWLeafOrRoot ::= CHOICE {
+CMWLeafOrRoot := CHOICE {
   leaf CMWRecord,
   root [0] CMWCollectionNode
 }
