@@ -30,3 +30,4 @@ CMWLeafOrRoot := CHOICE {
   root [0] CMWCollectionNode
 }
 ```
+Ned: Limiting OIDs to ON derived makes CMW less useful. Existing objects have to be given an alias OID for no apparent reason.
