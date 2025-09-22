@@ -30,4 +30,6 @@ CMWLeafOrRoot := CHOICE {
   root [0] CMWCollectionNode
 }
 ```
+
 Ned: Limiting OIDs to ON derived makes CMW less useful. Existing objects have to be given an alias OID for no apparent reason.
+> Thomas: ON() is aligned with TN(), and this is the only permitted method of minting CBOR tags from C-Fs.  Creating an exception would disrupt the type system by creating two ways of saying the same thing.
